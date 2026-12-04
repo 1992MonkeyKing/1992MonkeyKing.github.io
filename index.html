@@ -179,6 +179,22 @@
       .index-btn:hover { transform: translateY(-1px); background: #ffb9d2; }
       .index-btn .lines { display: inline-flex; flex-direction: column; gap: 3px; }
       .index-btn .lines i { display: block; width: 14px; height: 2px; background: var(--ink); }
+      /* 作品入口：和 index 同款胶囊，用强调色，第一屏就能看到 */
+      .works-btn {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 42px; margin-right: 6px;
+        background: var(--accent); color: var(--paper); border-radius: 999px; text-decoration: none;
+        padding: 8px 18px; font-weight: 700; font-size: 15px; white-space: nowrap;
+        transition: transform 0.3s var(--ease), background-color 0.3s var(--ease);
+      }
+      .works-btn:hover, .works-btn:focus-visible { transform: translateY(-1px); background: #ff5a26; }
+      @media (max-width: 640px) {
+        .works-btn { font-size: 13px; padding: 7px 11px; min-height: 38px; margin-right: 5px; }
+        .works-btn span { display: none; }
+      }
+      @media (max-width: 380px) {
+        /* 窄屏：index 按钮只留三条线图标（按钮文字仍在，读屏照常读出 index） */
+        .index-btn { font-size: 0; gap: 0; padding: 7px 11px; }
+      }
 
       .crumb {
         position: fixed; left: var(--pad); top: 86px; z-index: 60; pointer-events: none;
@@ -1065,6 +1081,7 @@
       <div class="hud-actions">
         <button class="hud-btn" id="readBtn">read the text</button>
         <button class="hud-btn" id="watchBtn" aria-pressed="false">watch</button>
+        <a class="works-btn" href="works/index.html">作品<span aria-hidden="true">→</span></a>
         <button class="index-btn" id="indexBtn" aria-haspopup="dialog">
           index
           <span class="lines" aria-hidden="true"><i></i><i></i><i></i></span>
