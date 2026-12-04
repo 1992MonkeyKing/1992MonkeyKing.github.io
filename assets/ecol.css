@@ -1,0 +1,345 @@
+/* ================================================================
+   ECOL.md · 共用样式（ecol.css）
+   从 index.html（v2.2 版式）抽出：字体、色板、HUD 导航、颗粒层、阅读版排版、中文排版层。
+   作品页（works/）通过本文件引用；index.html 仍自带内嵌样式，未改动。
+   ================================================================ */
+
+/* ---------- 字体（assets/fonts/，从 index.html 内嵌字体抽出，另补作品页用到的字） ---------- */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-01.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200F,U+2020-2025,U+2027-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215;}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-01.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200F,U+2020-2025,U+2027-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215;}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-italic-01.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200F,U+2020-2025,U+2027-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215;}
+@font-face{font-family:'Cutive Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cutive-mono-01.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200F,U+2020-2025,U+2027-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-01.woff2) format('woff2');unicode-range:U+5E27, U+6E32;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-02.woff2) format('woff2');unicode-range:U+68AD, U+7076;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-03.woff2) format('woff2');unicode-range:U+2193, U+803D;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-04.woff2) format('woff2');unicode-range:U+2190;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-05.woff2) format('woff2');unicode-range:U+6D78, U+76F2;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-06.woff2) format('woff2');unicode-range:U+5085, U+5835, U+6DC0;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-07.woff2) format('woff2');unicode-range:U+2192, U+4E32, U+5269, U+62C6, U+70AB;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-08.woff2) format('woff2');unicode-range:U+300C-300D, U+4FCA, U+5E9F, U+62D6, U+6447, U+6F0F, U+70E6, U+73BB, U+7483, U+788E, U+8BCA;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-09.woff2) format('woff2');unicode-range:U+4FA7, U+517D, U+5192, U+526A, U+62D2, U+66FF, U+695A, U+8BD1, U+9636;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-10.woff2) format('woff2');unicode-range:U+5224, U+5609, U+5899, U+59BB, U+62FC, U+6697, U+67D3, U+6C89, U+731C, U+7532, U+80E1, U+840C, U+8651, U+8FEA, U+9010, U+9177;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-11.woff2) format('woff2');unicode-range:U+521A, U+5237, U+523B, U+53E5, U+5723, U+575A, U+5B9C, U+5C3E, U+6267, U+6311, U+63D2, U+6863, U+6982, U+732B, U+7840, U+79D2, U+7A33, U+7A3F, U+7A97, U+8BA8, U+8BEF, U+8BFE, U+8DD1, U+8F6E, U+900F, U+955C, U+9760, U+987A, U+9EBB, U+9F50;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-12.woff2) format('woff2');unicode-range:U+2026, U+4E03, U+4ED8, U+4F59, U+5267, U+5757, U+591F, U+5B81, U+5BA1, U+5C3C, U+5C42, U+5DEE, U+5E8F, U+5FF5, U+62FF, U+677E, U+680F, U+68C0, U+6B7B, U+6BCD, U+6BDB, U+6D3E, U+7075, U+75C5, U+7968, U+7A7F, U+7B14, U+7EAF, U+7EE7, U+7FFB, U+8BB2, U+8C46, U+8DDF;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-13.woff2) format('woff2');unicode-range:U+4E60, U+4EC5, U+4EFD, U+4F4F, U+4FBF, U+516B, U+5199, U+51B3, U+5219, U+5343, U+534A, U+542C, U+54CD, U+54EA, U+5883, U+5956-5957, U+5B83, U+5E95, U+5F80, U+5F85, U+5FD7, U+62C9, U+6309, U+6545, U+65AD, U+6838, U+6B62, U+6BB5, U+6D4B, U+6F14, U+72EC, U+7387, U+753B, U+76D8, U+773C, U+77ED, U+7814, U+79BB, U+7A76, U+7B97, U+7EC8, U+7EED, U+80CC, U+8303, U+89C9, U+89D2, U+8BCD, U+8C61, U+8F7B, U+8F91, U+9519, U+961F, U+968F, U+9884, U+FF1B;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-14.woff2) format('woff2');unicode-range:U+3000, U+300A-300B, U+4E16, U+4E70, U+4EC0, U+4F9B, U+4FEE, U+50CF, U+5148, U+518D, U+51C6, U+51E0, U+529E, U+5341, U+5361, U+53C2, U+53D8, U+53EA, U+5411, U+56E2, U+57FA, U+58EB, U+5904, U+5DDE, U+5DF1, U+5E08, U+5E26, U+5E2E, U+5E97, U+5F15, U+5F20, U+5F69, U+5F88, U+5F8B, U+600E, U+620F, U+627E, U+628A, U+6307, U+6362, U+636E, U+64AD, U+6539, U+6548, U+6574, U+6613, U+666F, U+6750, U+6A21, U+6B3E, U+6B65, U+6BCF, U+7167, U+724C, U+738B, U+7403, U+754C, U+7559, U+7740, U+786E, U+795E, U+7BB1, U+7EA6, U+7EC4, U+8003, U+81F4, U+827A, U+89C2, U+89C8, U+8BA9, U+8BD5, U+8BE5, U+8D2D, U+8FCE, U+8FDE, U+901F, U+90A3, U+914D, U+9662, U+9700, U+9879, U+98DF, U+9A8C;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-15.woff2) format('woff2');unicode-range:U+201C-201D, U+4E1C, U+4E24, U+4E48, U+4E5F, U+4E8B, U+4EA4, U+4ECE, U+4EF6, U+4EFB, U+4F55, U+505A, U+5177, U+521B, U+522B, U+5305, U+5355, U+539F, U+53BB, U+53CA, U+53CD, U+53F0, U+5458, U+56DB, U+573A, U+578B, U+590D, U+5934, U+5B57, U+5B8C, U+5BB9, U+5BFC, U+5C11, U+5C31, U+5E03, U+5E94, U+5EFA, U+5F71, U+5F97, U+5FEB, U+60F3, U+624D, U+6253, U+6301, U+6392, U+653E, U+6559, U+6599, U+671F, U+672F, U+6761, U+67E5, U+6807, U+6837, U+683C, U+6848, U+6B22, U+6BD4, U+6C14, U+6C34, U+6C42, U+6CA1, U+6D41, U+6D77, U+6E05, U+7136, U+7531, U+76EE, U+76F4, U+771F, U+7801, U+793A, U+7A0B, U+7A7A, U+7ACB, U+7AE0, U+7B2C, U+7EA7, U+7ED9, U+7EDF, U+8001, U+8272, U+8282, U+88C5, U+897F, U+89C1, U+89C4, U+8BA4, U+8BC1, U+8BC4, U+8BFB, U+8D28, U+8D77, U+8D85, U+8F6C, U+8FD0, U+90AE, U+90FD, U+91CC-91CD, U+91CF, U+9891, U+98CE, U+FF1F;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-16.woff2) format('woff2');unicode-range:U+4E09-4E0B, U+4E0D-4E0E, U+4E13, U+4E1A, U+4E2A, U+4E3A, U+4E4B, U+4E86, U+4EA7, U+4EBA, U+4EE5, U+4EEC, U+4F1A, U+4F4D, U+4F53, U+4F5C, U+4FE1, U+5165, U+5168, U+516C, U+5173, U+5176, U+5185, U+51FA, U+5206, U+5230, U+5236, U+524D, U+52A0-52A1, U+52A8, U+5316, U+53D1, U+53EF, U+53F7, U+5408, U+540C, U+540E, U+548C, U+54C1, U+56FE, U+5728, U+5730, U+5916, U+591A, U+5927, U+5929, U+597D, U+5B50, U+5B66, U+5B9A, U+5B9E, U+5BB6, U+5BF9, U+5C0F, U+5DE5, U+5E73-5E74, U+5E7F, U+5F00, U+5F0F, U+5FAE, U+5FC3, U+6027, U+60C5, U+610F, U+6210-6211, U+6237, U+6240, U+624B, U+63A5, U+63D0, U+6536, U+6570, U+6587, U+65B9, U+65E0, U+65F6, U+660E, U+662F, U+66F4, U+6700, U+672C, U+673A, U+6743, U+6765, U+679C, U+6B63, U+6CD5, U+6CE8, U+7247-7248, U+7269, U+73B0, U+7406, U+751F, U+7528, U+7535, U+76F8, U+770B, U+7AD9, U+7B49, U+7CFB, U+7EBF, U+7ECF, U+7F8E, U+8005, U+80FD, U+81EA, U+884C, U+8868, U+8981, U+89C6, U+8BBA, U+8BDD, U+8BF4, U+8D44, U+8FC7, U+8FD8-8FD9, U+8FDB, U+901A, U+9053, U+90E8, U+95E8, U+95EE, U+95F4, U+9762, U+9898, U+9AD8, U+FF01, U+FF08-FF09;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-17.woff2) format('woff2');unicode-range:U+2013-2014, U+3001-3002, U+4E00, U+4E2D, U+65B0, U+6708-6709, U+70B9, U+7684, U+FF0C, U+FF1A;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-18.woff2) format('woff2');unicode-range:U+7CC5;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-19.woff2) format('woff2');unicode-range:U+2018-2019;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-01.woff2) format('woff2');unicode-range:U+5E27;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-02.woff2) format('woff2');unicode-range:U+6DC0;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-03.woff2) format('woff2');unicode-range:U+62C6;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-04.woff2) format('woff2');unicode-range:U+4FCA, U+70E6;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-05.woff2) format('woff2');unicode-range:U+5609, U+6C89, U+731C;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-06.woff2) format('woff2');unicode-range:U+53E5, U+900F, U+9760, U+9EBB;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-07.woff2) format('woff2');unicode-range:U+4ED8, U+5E8F, U+8BB2;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-08.woff2) format('woff2');unicode-range:U+4F4F, U+516B, U+542C, U+5B83, U+6545, U+773C, U+7B97, U+8303;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-09.woff2) format('woff2');unicode-range:U+5148, U+628A, U+7559, U+8BA9, U+9A8C;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-10.woff2) format('woff2');unicode-range:U+201C-201D, U+4E8B, U+4EA4, U+505A, U+522B, U+573A, U+5B8C, U+5C31, U+624D, U+653E, U+671F, U+6C14, U+7ED9, U+89C4, U+8BFB, U+8FD0;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-11.woff2) format('woff2');unicode-range:U+4E0B, U+4E0D, U+4EBA, U+4F1A, U+5173, U+51FA, U+524D, U+5408, U+540E, U+5728, U+5927, U+5B9A, U+5DE5, U+6210, U+6536, U+65B9, U+660E, U+662F, U+6765, U+6CD5, U+73B0, U+770B, U+7ECF, U+8005, U+8868, U+8FD9, U+9053, U+9762;}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/noto-serif-sc-12.woff2) format('woff2');unicode-range:U+2014, U+3002, U+4E00, U+7684, U+FF0C;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-01.woff2) format('woff2');unicode-range:U+5E27;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-02.woff2) format('woff2');unicode-range:U+5085, U+6DC0;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-03.woff2) format('woff2');unicode-range:U+2192, U+62C6, U+70AB;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-04.woff2) format('woff2');unicode-range:U+4FCA, U+62D6;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-05.woff2) format('woff2');unicode-range:U+5609, U+6C89, U+731C, U+8651, U+9177;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-06.woff2) format('woff2');unicode-range:U+521A, U+523B, U+53E5, U+6311, U+63D2, U+732B, U+7A3F, U+955C, U+9760;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-07.woff2) format('woff2');unicode-range:U+4ED8, U+5E8F, U+677E, U+7FFB;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-08.woff2) format('woff2');unicode-range:U+4E60, U+4EC5, U+516B, U+5B83, U+6545, U+753B, U+7B97, U+8303, U+89C9, U+9519, U+9884;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-09.woff2) format('woff2');unicode-range:U+300A-300B, U+4F9B, U+4FEE, U+5148, U+518D, U+529E, U+5DDE, U+5E08, U+628A, U+6307, U+6362, U+6539, U+6548, U+724C, U+738B, U+7BB1, U+8003, U+827A, U+89C8, U+8BA9, U+8BD5, U+8FCE, U+901F, U+9A8C;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-10.woff2) format('woff2');unicode-range:U+201C-201D, U+4E1C, U+4E8B, U+4EA4, U+4EF6, U+4EFB, U+4F55, U+505A, U+5177, U+521B, U+522B, U+5305, U+539F, U+53EA, U+590D, U+5B8C, U+5BFC, U+5C11, U+5E03, U+5FEB, U+60F3, U+624D, U+653E, U+6559, U+6599, U+672F, U+6761, U+683C, U+6848, U+6B22, U+6CA1, U+6D41, U+6E05, U+7136, U+7B2C, U+7EDF, U+897F, U+89C4, U+8BFB, U+90AE, U+98CE;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-11.woff2) format('woff2');unicode-range:U+4E0B, U+4E0D-4E0E, U+4E2A, U+4E3A, U+4E4B, U+4E86, U+4EBA, U+4F5C, U+4FE1, U+5165, U+516C, U+5173, U+51FA, U+524D, U+52A8, U+53D1, U+540E, U+54C1, U+56FE, U+591A, U+5927, U+5B50, U+5B66, U+5B9A, U+5BF9, U+5DE5, U+5E74, U+5E7F, U+5F00, U+5F0F, U+5FAE, U+60C5, U+610F, U+6210-6211, U+624B, U+6587, U+662F, U+6700, U+672C, U+6765, U+679C, U+6CD5, U+7247-7248, U+7269, U+751F, U+770B, U+7ECF, U+8005, U+80FD, U+81EA, U+884C, U+8868, U+89C6, U+8BDD, U+8BF4, U+8D44, U+8FC7, U+8FD9, U+9053, U+95EE, U+9762, U+9898, U+FF08-FF09;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-12.woff2) format('woff2');unicode-range:U+2014, U+3001-3002, U+4E00, U+6709, U+70B9, U+7684, U+FF0C, U+FF1A;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-20.woff2) format('woff2');unicode-range:U+997A;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-21.woff2) format('woff2');unicode-range:U+8D81;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-22.woff2) format('woff2');unicode-range:U+57CB;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-23.woff2) format('woff2');unicode-range:U+7EB5, U+9897;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-24.woff2) format('woff2');unicode-range:U+594F, U+60AC, U+65C1, U+6C88, U+820D;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-25.woff2) format('woff2');unicode-range:U+58A8, U+6446, U+656C;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-26.woff2) format('woff2');unicode-range:U+63ED, U+6696, U+7ED8;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-27.woff2) format('woff2');unicode-range:U+51AC, U+51B7, U+5220, U+5988, U+5B88, U+6389, U+8349, U+9732;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-28.woff2) format('woff2');unicode-range:U+63CF, U+65E9, U+665A, U+6C38, U+7591, U+7834, U+82CF, U+84DD, U+878D, U+8863, U+8D1F;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-29.woff2) format('woff2');unicode-range:U+4F8B, U+521D, U+53E4, U+5403, U+547D, U+601D, U+627F, U+63A7, U+6797, U+6F2B, U+7B11, U+8111, U+843D, U+8D8A, U+8FD4, U+9690;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-30.woff2) format('woff2');unicode-range:U+4E66, U+4E94, U+4F17, U+534F, U+53D7, U+5404, U+56E0, U+56ED, U+5F62, U+672A, U+6DF1, U+73A9, U+767D, U+7EDC, U+7EF4, U+80B2, U+8C03, U+8D23, U+8D70, U+8FD1, U+952E, U+9752;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-31.woff2) format('woff2');unicode-range:U+4E50, U+4EAC, U+4EE3, U+4EF7, U+5317, U+53D6, U+57CE, U+5DF2, U+652F, U+7B80, U+7D22, U+7F6E, U+800C, U+8BA1, U+8BB0, U+8BBE, U+8DEF;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-32.woff2) format('woff2');unicode-range:U+4E3B, U+4E8E, U+544A, U+56DE, U+56FD, U+5B89, U+5EA6, U+5F53, U+5F55, U+62A5, U+63A8, U+670D, U+77E5, U+8BF7, U+957F, U+9875;}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc-33.woff2) format('woff2');unicode-range:U+65E5, U+7F51;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-13.woff2) format('woff2');unicode-range:U+2190;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-14.woff2) format('woff2');unicode-range:U+60AC, U+820D;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-15.woff2) format('woff2');unicode-range:U+526A, U+58A8, U+656C;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-16.woff2) format('woff2');unicode-range:U+59BB, U+840C, U+8FEA;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-17.woff2) format('woff2');unicode-range:U+51AC, U+5723, U+5C3E, U+6267, U+79D2, U+8349, U+9F50;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-18.woff2) format('woff2');unicode-range:U+5267, U+5C3C, U+680F, U+7591, U+7968, U+8D1F;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-19.woff2) format('woff2');unicode-range:U+4F8B, U+5199, U+521D, U+53E4, U+547D, U+5F85, U+627F, U+6F2B, U+72EC, U+76D8, U+89D2, U+8F91, U+8FD4, U+9690;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-20.woff2) format('woff2');unicode-range:U+4F17, U+534F, U+56ED, U+58EB, U+5E26, U+5F15, U+5F69, U+6574, U+666F, U+672A, U+6750, U+795E, U+7EA6, U+7EC4, U+7EDC, U+80B2, U+81F4, U+8D23, U+90A3, U+952E, U+9662, U+9879, U+98DF;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-21.woff2) format('woff2');unicode-range:U+4E50, U+4ECE, U+53D6, U+573A, U+5934, U+5C31, U+5DF2, U+5F71, U+6C14, U+6D77, U+76EE, U+7A0B, U+7A7A, U+7ACB, U+7D22, U+8272, U+8282, U+88C5, U+8BA1, U+8BBE, U+8D85, U+9891;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-22.woff2) format('woff2');unicode-range:U+4E0A, U+4E3B, U+4F53, U+5206, U+5230, U+5236, U+53F7, U+544A, U+548C, U+56DE, U+56FD, U+5929, U+5C0F, U+5F55, U+62A5, U+63A5, U+63D0, U+7535, U+76F8, U+7EBF, U+90E8, U+957F, U+95F4, U+9875;}
+@font-face{font-family:'LXGW WenKai Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lxgw-wenkai-mono-23.woff2) format('woff2');unicode-range:U+2013, U+4E2D, U+7F51;}
+
+:root {
+  --ink: #201e1f;
+  --paper: #f4efe8;
+  --accent: #fc4109;
+  --pink: #ffabc8;
+  --purple: #e7bfff;
+  --blue: #5d9dc5;
+  --ocker: #a67325;
+  --ocker-wall: #c7963c;
+  --green: #1c3d24;
+  --lilac: #cb9cf8;
+  --bottle: #26512f;
+  --mint: #69b488;
+  --tomato: #e83729;
+  --cobalt: #0b41c2;
+  --floor: #d1c2af;
+  --cream: #f3ead8;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad: clamp(16px, 2.4vw, 40px);
+  --f-d: "Bricolage Grotesque", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --f-mono: "Cutive Mono", "LXGW WenKai Mono", "Noto Sans SC", ui-monospace, Menlo, monospace;
+  --f-serif: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-d);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+::selection { background: var(--accent); color: var(--paper); }
+button { font-family: inherit; cursor: pointer; }
+
+/* ---------- grain ---------- */
+.grain {
+  position: fixed; inset: -70px; z-index: 90; pointer-events: none; opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(6, end) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 16px var(--pad); pointer-events: none;
+  transition: color 0.6s var(--ease);
+}
+.hud > * { pointer-events: auto; }
+body.hud-dark .hud { color: var(--paper); }
+body.hud-light .hud { color: var(--ink); }
+.brand {
+  display: flex; align-items: center; gap: 10px; background: none; border: 0;
+  color: inherit; padding: 6px 4px; min-height: 40px; text-align: left;
+}
+.brand .mug { position: relative; flex: none; width: 46px; height: 46px; }
+.brand .mug img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.brand .wm { font-weight: 800; font-size: 21px; letter-spacing: -0.03em; line-height: 1; }
+.brand .wm em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.brand .odot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; align-self: flex-start; margin-top: 2px; }
+.hud-actions { display: flex; align-items: center; gap: 6px; }
+.hud-btn {
+  background: none; border: 0; color: inherit; min-height: 40px; padding: 8px 12px;
+  font-family: var(--f-mono); font-size: 15px; letter-spacing: 0.01em; white-space: nowrap;
+}
+.hud-btn:hover { color: var(--accent); }
+.index-btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 42px;
+  background: var(--pink); color: var(--ink); border: 0; border-radius: 999px;
+  padding: 8px 18px; font-weight: 700; font-size: 15px;
+  transition: transform 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.index-btn:hover { transform: translateY(-1px); background: #ffb9d2; }
+.index-btn .lines { display: inline-flex; flex-direction: column; gap: 3px; }
+.index-btn .lines i { display: block; width: 14px; height: 2px; background: var(--ink); }
+@media (max-width: 640px) {
+  .hud { padding: 10px 12px; flex-wrap: nowrap; }
+  .brand { gap: 7px; padding: 4px 2px; }
+  .brand .mug { width: 34px; height: 34px; }
+  .brand .wm { font-size: 15.5px; white-space: nowrap; }
+  .hud-actions { gap: 0; margin-left: auto; }
+  .hud-btn { font-size: 12px; padding: 8px 5px; min-height: 38px; }
+  .index-btn { font-size: 13px; padding: 7px 12px; min-height: 38px; gap: 7px; }
+}
+
+/* ---------- reading view（阅读版） ---------- */
+.read-wrap { max-width: 780px; margin: 0 auto; padding: 110px 22px 90px; }
+.read-wrap h1 { font-size: clamp(56px, 11vw, 130px); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; margin: 0 0 0.15em; }
+.read-wrap .r-meta { font-family: var(--f-mono); font-size: 14.5px; line-height: 1.7; margin-bottom: 7vh; }
+.read-wrap h2 { font-family: var(--f-mono); font-weight: 400; font-size: 19px; margin: 8vh 0 2.4vh; }
+.read-wrap p, .read-wrap li { font-size: 19.5px; line-height: 1.62; font-weight: 340; }
+.read-wrap p { margin: 0 0 1.05em; }
+.read-wrap ul { padding-left: 1.2em; margin: 0 0 1.05em; }
+.read-wrap .back {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 6vh;
+  background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; padding: 10px 22px;
+  font-family: var(--f-mono); font-size: 15px;
+}
+.read-wrap .back:hover { background: var(--accent); }
+
+/* ---------- sign-off（签名区） ---------- */
+.enddark { --bg: var(--ink); --fg: var(--paper); }
+.enddark .sig { font-family: var(--f-serif); font-style: italic; font-size: clamp(30px, 4vw, 56px); margin: 0 0 1vh; }
+.enddark .meta { font-family: var(--f-mono); font-size: clamp(14px, 1.5vw, 21px); line-height: 1.8; opacity: 0.85; }
+.enddark .meta a { color: var(--pink); text-decoration: none; border-bottom: 1.5px solid var(--pink); }
+.enddark .meta a:hover { color: var(--accent); border-color: var(--accent); }
+.colophon {
+  margin-top: 12vh; padding-top: 3vh; border-top: 1px solid rgba(244, 239, 232, 0.25);
+  font-family: var(--f-mono); font-size: 13.5px; line-height: 1.9; color: rgba(244, 239, 232, 0.66); max-width: 62em;
+}
+.colophon a { color: var(--pink); }
+
+/* ---------- 中文排版层（ECOL v2，覆盖 HUMAN 的拉丁参数） ---------- */
+body { font-synthesis: none; font-weight: 340; }
+em { font-synthesis: none; }
+.read-wrap p, .read-wrap li { letter-spacing: 0.02em; }
+.big-line { font-size: clamp(28px, 3.9vw, 68px); line-height: 1.28; max-width: 16em; letter-spacing: 0; text-wrap: balance; font-weight: 300; margin: 0 0 0.7em; }
+.big-line strong { font-weight: 800; }
+.enddark .sig { font-style: normal; }
+.read-wrap p, .read-wrap li { font-size: 18px; line-height: 1.8; font-weight: 350; }
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+}
+
+/* ================================================================
+   作品页（works/）· 只用上面抽出来的字体、色板和字号层级
+   ================================================================ */
+body.wk-page { background: var(--paper); color: var(--ink); }
+body.wk-page .hud {
+  background: linear-gradient(var(--paper) 72%, rgba(244, 239, 232, 0));
+  padding-bottom: 22px;
+}
+a.brand, a.hud-btn, a.index-btn { text-decoration: none; }
+.wk { padding: 128px var(--pad) 12vh; }
+.wk-inner { max-width: 1180px; margin: 0 auto; }
+
+/* 片名 + 一句话（同主页章节标题 / say 的层级） */
+.wk-title {
+  font-size: clamp(34px, 5.6vw, 92px); line-height: 1.16; font-weight: 800;
+  letter-spacing: 0; text-wrap: balance; margin: 0 0 3.2vh; max-width: 14em;
+}
+.wk-lede {
+  font-size: clamp(20px, 2.4vw, 36px); line-height: 1.5; font-weight: 700;
+  letter-spacing: 0.01em; max-width: 24em; margin: 0 0 4.5vh; text-wrap: pretty; word-break: keep-all; overflow-wrap: anywhere;
+}
+/* 信息条（同主页 .arc / .wmeta 的系统声） */
+.wk-meta {
+  font-family: var(--f-mono); font-size: clamp(13px, 1.25vw, 17px); line-height: 1.7;
+  margin: 0 0 5vh; padding-top: 14px; border-top: 1.5px solid currentColor; position: relative;
+  max-width: 62em;
+}
+.wk-meta::before { content: ""; position: absolute; left: 0; top: -6px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+
+/* 视频位 */
+.wk-video { margin: 0 0 8vh; }
+.wk-video video, .wk-video img {
+  display: block; width: 100%; height: auto; border-radius: 6px; background: #d9d4cc;
+  box-shadow: 0 24px 60px rgba(32, 30, 31, 0.22);
+}
+.wk-video--still { position: relative; }
+.wk-pending {
+  position: absolute; left: 14px; bottom: 14px; padding: 5px 10px; border-radius: 4px;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.4; letter-spacing: 0.04em;
+  color: #fff; background: rgba(32, 30, 31, 0.72);
+}
+
+/* 正文：阅读版的字号与行距 */
+.wk-body { max-width: 780px; }
+.wk-body p { font-size: 18px; line-height: 1.8; font-weight: 350; letter-spacing: 0.02em; margin: 0 0 1.05em; }
+@media (min-width: 900px) { .wk-body p { font-size: 19.5px; } }
+
+/* 制作过程与想法：折叠栏（列表沿用主页 .found 的划线样式） */
+.wk-process { max-width: 780px; margin: 7vh 0 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+.wk-process summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px; padding: 12px 0; font-family: var(--f-mono); font-size: clamp(16px, 1.6vw, 21px);
+}
+.wk-process summary::-webkit-details-marker { display: none; }
+.wk-process summary::after {
+  content: "+"; flex: none; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--pink); color: var(--ink); font-family: var(--f-d); font-weight: 700; font-size: 20px; line-height: 1;
+  transition: transform 0.3s var(--ease);
+}
+.wk-process[open] summary::after { transform: rotate(45deg); }
+.wk-process summary:hover { color: var(--accent); }
+.wk-process summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.found { list-style: none; margin: 0 0 1.4em; padding: 0; max-width: 40em; }
+.found li {
+  font-family: var(--f-mono); font-size: clamp(15px, 1.5vw, 19px); line-height: 1.7;
+  padding: 0.55em 0 0.55em 1.6em; position: relative; border-top: 1px dashed rgba(32, 30, 31, 0.35);
+}
+.found li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+/* 页底：返回索引 + 上一个 / 下一个 */
+.wk-pager { margin-top: 12vh; }
+.wk-back {
+  display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 4vh;
+  background: var(--ink); color: var(--paper); border-radius: 999px; padding: 10px 22px;
+  font-family: var(--f-mono); font-size: 15px; text-decoration: none;
+}
+.wk-back:hover { background: var(--accent); }
+.wk-pn { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 44px); }
+.wk-pn a, .wk-pn span {
+  display: block; padding-top: 16px; border-top: 1.5px solid currentColor; color: inherit; text-decoration: none; min-height: 44px;
+}
+.wk-pn .nx { text-align: right; }
+.wk-pn small { display: block; font-family: var(--f-mono); font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+.wk-pn b { display: block; font-size: clamp(19px, 2vw, 28px); font-weight: 800; line-height: 1.3; }
+.wk-pn a:hover b { color: var(--accent); }
+.wk-pn span { opacity: 0.4; }
+
+/* 页脚 */
+.wk-foot { background: var(--ink); color: var(--paper); padding: 9vh var(--pad) 8vh; }
+.wk-foot .wk-inner > .colophon { margin-top: 0; }
+
+/* ---------- 作品索引页 ---------- */
+.wk-big { font-size: clamp(34px, 5.6vw, 92px); line-height: 1.16; font-weight: 800; letter-spacing: 0; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; max-width: 13em; margin: 0 0 9vh; }
+.wk-cards { list-style: none; margin: 0; padding: 0; border-bottom: 1.5px solid currentColor; }
+.wk-card {
+  display: grid; grid-template-columns: 3.2em clamp(140px, 15vw, 240px) minmax(0, 1.25fr) minmax(0, 1.6fr); gap: 6px clamp(16px, 3vw, 44px); align-items: baseline;
+  padding: clamp(22px, 3vh, 34px) 0; border-top: 1.5px solid currentColor; color: inherit; text-decoration: none;
+  transition: background-color 0.3s var(--ease), padding 0.3s var(--ease);
+}
+.wk-card .th { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #d9d4cc; align-self: center; }
+.wk-card .n { font-family: var(--f-mono); font-size: 15px; color: var(--accent); }
+.wk-card .t { font-size: clamp(24px, 2.6vw, 40px); font-weight: 800; line-height: 1.22; }
+.wk-card .m { display: block; font-family: var(--f-mono); font-size: clamp(13px, 1.15vw, 16px); line-height: 1.6; opacity: 0.8; margin-top: 8px; font-weight: 400; }
+.wk-card .s { font-size: clamp(17px, 1.6vw, 23px); line-height: 1.6; font-weight: 350; letter-spacing: 0.02em; }
+.wk-card .s::after { content: " →"; color: var(--accent); font-weight: 700; }
+.wk-card:hover { background: rgba(255, 171, 200, 0.35); padding-left: 12px; padding-right: 12px; }
+.wk-card:hover .t { color: var(--accent); }
+.wk-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .wk { padding-top: 104px; }
+  .wk-card { grid-template-columns: 2em minmax(0, 1fr); }
+  .wk-card .th { grid-column: 2; margin-bottom: 6px; }
+  .wk-card .t, .wk-card .s { grid-column: 2; }
+  .wk-pn { grid-template-columns: 1fr; }
+  .wk-pn .nx { text-align: left; }
+}
+
+/* 展开栏四段小标题 */
+.wk-step { font-family: var(--f-mono); font-size: 13px; font-weight: 400; letter-spacing: 0.08em; color: var(--accent); margin: 1.6em 0 0.2em; }
+.wk-step:first-of-type { margin-top: 0.4em; }
+
+/* 竖版海报（墨隐录） */
+.wk-poster img { width: auto; max-width: 100%; max-height: 86vh; background: none; }
+
+/* 展开栏里的过程图 */
+.wk-figs { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; margin: -0.4em 0 1.6em; max-width: 100%; }
+.wk-figs img { display: block; height: auto; background: var(--paper); }
+.wk-figs img.wide { width: 100%; }
+.wk-figs img.tall { width: min(100%, 420px); }
